@@ -77,30 +77,29 @@ async function init(){
 
 async function recordCleaning(){
 
-    const profile = await liff.getProfile();
+  const profile = await liff.getProfile();
 
-    try{
+  const data = {
+    userId: profile.userId,
+    name: profile.displayName
+  };
 
-        const response = await fetch(API_URL,{
-            method:"POST",
-            headers:{
-                "Content-Type":"application/json"
-            },
-            body:JSON.stringify({
-                userId: profile.userId,
-                name: profile.displayName
-            })
-        });
+  try {
 
-        const text = await response.text();
+    const response = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify(data)
+    });
 
-        alert(text);
+    const text = await response.text();
 
-    }catch(error){
+    alert(text);
 
-        alert(error);
+  } catch(error) {
 
-    }
+    alert(error);
+
+  }
 }
 
 const API_URL =
