@@ -81,7 +81,7 @@ async function recordCleaning(){
 
     try{
 
-        await fetch(API_URL,{
+        const response = await fetch(API_URL,{
             method:"POST",
             headers:{
                 "Content-Type":"application/json"
@@ -92,13 +92,13 @@ async function recordCleaning(){
             })
         });
 
-        alert("✅ 記録しました");
+        const text = await response.text();
+
+        alert(text);
 
     }catch(error){
 
-        console.error(error);
-
-        alert("❌ 保存エラー");
+        alert(error);
 
     }
 }
