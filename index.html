@@ -75,10 +75,36 @@ async function init(){
       profile.displayName + " さん";
 }
 
-function recordCleaning(){
-    alert("次のステップで記録機能を追加します");
+async function recordCleaning(){
+
+    const profile = await liff.getProfile();
+
+    try{
+
+        await fetch(API_URL,{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                userId: profile.userId,
+                name: profile.displayName
+            })
+        });
+
+        alert("✅ 記録しました");
+
+    }catch(error){
+
+        console.error(error);
+
+        alert("❌ 保存エラー");
+
+    }
 }
 
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbxfuwI75JOpp_78FniwURzpQfPc7wNtVYzWj3GwFcImvxVWPq_ijtHaOnYVRvZEELDE/exec";
 init();
 
 </script>
