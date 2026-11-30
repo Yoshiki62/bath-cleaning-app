@@ -3,13 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>風呂掃除カウンター</title>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+<style>
+body{
+    font-family:sans-serif;
+    text-align:center;
+    background:#f5f5f5;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#06C755;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+}
+</style>
+
 </head>
 <body>
 
+<div class="card">
+
 <h1>🛁風呂掃除カウンター</h1>
 
-<p>GitHub Pages成功！</p>
+<p id="username">
+読み込み中...
+</p>
+
+<h2>今月 0回</h2>
+
+<h2>累計 0回</h2>
+
+<button onclick="recordCleaning()">
+掃除した！
+</button>
+
+</div>
+
+<script>
+
+const LIFF_ID = "2012881389-1Ae8oW9F";
+
+async function init(){
+
+    await liff.init({
+      liffId: LIFF_ID
+    });
+
+    if(!liff.isLoggedIn()){
+      liff.login();
+      return;
+    }
+
+    const profile = await liff.getProfile();
+
+    document.getElementById("username").innerText =
+      profile.displayName + " さん";
+}
+
+function recordCleaning(){
+    alert("次のステップで記録機能を追加します");
+}
+
+init();
+
+</script>
 
 </body>
 </html>
