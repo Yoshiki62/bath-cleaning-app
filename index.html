@@ -73,8 +73,32 @@ async function init(){
 
     document.getElementById("username").innerText =
       profile.displayName + " さん";
+    await loadCounts(
+  profile.userId
+);
 }
+async function loadCounts(userId){
 
+    const response =
+      await fetch(
+        API_URL +
+        "?userId=" +
+        encodeURIComponent(userId)
+      );
+
+    const data =
+      await response.json();
+
+    document.getElementById(
+      "monthlyCount"
+    ).innerText =
+      "今月 " + data.monthly + "回";
+
+    document.getElementById(
+      "totalCount"
+    ).innerText =
+      "累計 " + data.total + "回";
+}
 async function recordCleaning(){
 
   const profile = await liff.getProfile();
@@ -90,7 +114,9 @@ async function recordCleaning(){
     });
 
     const text = await response.text();
-
+await loadCounts(
+  profile.userId
+);
     alert(text);
 
   } catch(error){
