@@ -87,31 +87,55 @@ const API_URL =
 
 async function loadCounts(userId){
 
-    const response =
-      await fetch(
-        API_URL +
-        "?userId=" +
-        encodeURIComponent(userId)
-      );
+  const response =
+    await fetch(
+      API_URL +
+      "?userId=" +
+      encodeURIComponent(userId)
+    );
 
-    const data =
-      await response.json();
+  const data =
+    await response.json();
 
-    const monthlyElement =
-      document.getElementById("monthlyCount");
+  document.getElementById("monthlyCount")
+    .innerText =
+    "今月 " + data.monthly + "回";
 
-    const totalElement =
-      document.getElementById("totalCount");
+  document.getElementById("totalCount")
+    .innerText =
+    "累計 " + data.total + "回";
 
-    if(monthlyElement){
-      monthlyElement.innerText =
-        "今月 " + data.monthly + "回";
+  // ランキング
+
+  let rankingHtml = "";
+
+  data.ranking.forEach(
+    (item,index)=>{
+
+      rankingHtml +=
+        `${index+1}位 ${item[0]} ${item[1]}回<br>`;
     }
+  );
 
-    if(totalElement){
-      totalElement.innerText =
-        "累計 " + data.total + "回";
-    }
+  document.getElementById(
+    "ranking"
+  ).innerHTML =
+    rankingHtml;
+
+  // 履歴
+
+  let historyHtml = "";
+
+  data.history.forEach(item=>{
+
+    historyHtml +=
+      `${item.date} ${item.name}<br>`;
+  });
+
+  document.getElementById(
+    "history"
+  ).innerHTML =
+    historyHtml;
 }
 
 async function init(){
