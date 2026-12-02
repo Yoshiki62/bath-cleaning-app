@@ -83,15 +83,21 @@ async function loadCounts(userId){
     const data =
       await response.json();
 
-    document.getElementById(
-      "monthlyCount"
-    ).innerText =
-      "今月 " + data.monthly + "回";
+    const monthlyElement =
+      document.getElementById("monthlyCount");
 
-    document.getElementById(
-      "totalCount"
-    ).innerText =
-      "累計 " + data.total + "回";
+    const totalElement =
+      document.getElementById("totalCount");
+
+    if(monthlyElement){
+      monthlyElement.innerText =
+        "今月 " + data.monthly + "回";
+    }
+
+    if(totalElement){
+      totalElement.innerText =
+        "累計 " + data.total + "回";
+    }
 }
 
 async function init(){
