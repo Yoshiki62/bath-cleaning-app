@@ -77,11 +77,16 @@ async function init(){
 
 async function recordCleaning(){
 
+  const profile = await liff.getProfile();
+
   try {
 
     const response = await fetch(API_URL,{
       method:"POST",
-      body:"test"
+      body: JSON.stringify({
+        userId: profile.userId,
+        name: profile.displayName
+      })
     });
 
     const text = await response.text();
