@@ -20,6 +20,8 @@ body{
     background:white;
     border-radius:10px;
     padding:20px;
+    max-width:500px;
+    margin:auto;
 }
 
 button{
@@ -30,6 +32,10 @@ button{
     border:none;
     border-radius:10px;
     font-size:20px;
+}
+
+h2{
+    margin:10px 0;
 }
 </style>
 
@@ -44,9 +50,13 @@ button{
 読み込み中...
 </p>
 
-<h2>今月 0回</h2>
+<h2 id="monthlyCount">
+今月 0回
+</h2>
 
-<h2>累計 0回</h2>
+<h2 id="totalCount">
+累計 0回
+</h2>
 
 <button onclick="recordCleaning()">
 掃除した！
@@ -56,27 +66,11 @@ button{
 
 <script>
 
-const LIFF_ID = "2012881389-1Ae8oW9F";
+const LIFF_ID = "あなたのLIFF_ID";
 
-async function init(){
+const API_URL =
+"https://script.google.com/macros/s/あなたのAppsScriptID/exec";
 
-    await liff.init({
-      liffId: LIFF_ID
-    });
-
-    if(!liff.isLoggedIn()){
-      liff.login();
-      return;
-    }
-
-    const profile = await liff.getProfile();
-
-    document.getElementById("username").innerText =
-      profile.displayName + " さん";
-    await loadCounts(
-  profile.userId
-);
-}
 async function loadCounts(userId){
 
     const response =
@@ -99,25 +93,63 @@ async function loadCounts(userId){
     ).innerText =
       "累計 " + data.total + "回";
 }
+
+async function init(){
+
+    await liff.init({
+      liffId: LIFF_ID
+    });
+
+    if(!liff.isLoggedIn()){
+      liff.login();
+      return;
+    }
+
+    const profile =
+      await liff.getProfile();
+
+    document.getElementById(
+      "username"
+    ).innerText =
+      profile.displayName + " さん";
+
+    await loadCounts(
+      profile.userId
+    );
+}
+
 async function recordCleaning(){
 
-  const profile = await liff.getProfile();
+  const profile =
+    await liff.getProfile();
 
   try {
 
-    const response = await fetch(API_URL,{
-      method:"POST",
-      body: JSON.stringify({
-        userId: profile.userId,
-        name: profile.displayName
-      })
-    });
+    const response =
+      await fetch(API_URL,{
+        method:"POST",
+        body: JSON.stringify({
+          userId: profile.userId,
+          name: profile.displayName
+        })
+      });
 
-    const text = await response.text();
-await loadCounts(
-  profile.userId
-);
-    alert(text);
+    const text =
+      await response.text();
+
+    if(text === "OK"){
+
+      await loadCounts(
+        profile.userId
+      );
+
+      alert("✅ 記録しました");
+
+    }else{
+
+      alert(text);
+
+    }
 
   } catch(error){
 
@@ -126,8 +158,7 @@ await loadCounts(
   }
 
 }
-const API_URL =
-  "https://script.google.com/macros/s/AKfycbxfuwI75JOpp_78FniwURzpQfPc7wNtVYzWj3GwFcImvxVWPq_ijtHaOnYVRvZEELDE/exec";
+
 init();
 
 </script>
