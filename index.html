@@ -105,8 +105,6 @@ async function loadCounts(userId){
     const data =
       await response.json();
 
-    alert(JSON.stringify(data));
-
     document.getElementById("monthlyCount")
       .innerText =
       "今月 " + data.monthly + "回";
@@ -115,7 +113,37 @@ async function loadCounts(userId){
       .innerText =
       "累計 " + data.total + "回";
 
-  }catch(error){
+    // ランキング
+
+    let rankingHtml = "";
+
+    data.ranking.forEach(
+      (item,index)=>{
+
+        rankingHtml +=
+          `${index + 1}位 ${item[0]} ${item[1]}回<br>`;
+      }
+    );
+
+    document.getElementById("ranking")
+      .innerHTML =
+      rankingHtml;
+
+    // 履歴
+
+    let historyHtml = "";
+
+    data.history.forEach(item=>{
+
+      historyHtml +=
+        `${item.date} ${item.name}<br>`;
+    });
+
+    document.getElementById("history")
+      .innerHTML =
+      historyHtml;
+
+  } catch(error){
 
     alert(
       "loadCountsエラー: " +
@@ -123,12 +151,6 @@ async function loadCounts(userId){
     );
 
   }
-console.log(data);
-
-alert(
-  "ranking:" + data.ranking.length +
-  "\nhistory:" + data.history.length
-);
 
 }
 async function init(){
