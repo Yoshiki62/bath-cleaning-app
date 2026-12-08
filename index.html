@@ -217,7 +217,61 @@ async function recordCleaning(){
   }
 
 }
+async function undoLastRecord(){
 
+  alert("undo開始");
+
+  const profile =
+    await liff.getProfile();
+
+  const answer =
+    confirm(
+      "最後の記録を取り消しますか？"
+    );
+
+  if(!answer){
+    return;
+  }
+
+  try {
+
+    const response =
+      await fetch(API_URL,{
+        method:"POST",
+        body:JSON.stringify({
+          action:"undo",
+          userId:profile.userId
+        })
+      });
+
+    const text =
+      await response.text();
+
+    alert(text);
+
+    if(text === "UNDO_OK"){
+
+      await loadCounts(
+        profile.userId
+      );
+
+      alert(
+        "↩ 最後の記録を取り消しました"
+      );
+
+    } else {
+
+      alert(text);
+
+    }
+
+  } catch(error){
+
+    alert(error);
+
+  }
+
+}
 init();
 
 </script>
